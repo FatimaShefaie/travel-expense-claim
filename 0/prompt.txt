@@ -1,0 +1,14 @@
+use the pre-run configuration you already created as your project’s fixed source manifest. Give it a clear name and document how it differs from `sources.json`:
+
+- **Fixed source manifest** — the list the skill reads **before** running. It specifies the five approved source locations, the case clock, and the batch boundaries.
+- **`sources.json`** — the record the skill writes **after reading** the sources. It shows what the run actually used, including versions and hashes.
+
+---
+
+Finish Project D verification and commit the final deliverables locally.\
+\
+1\. Confirm Entire capture is active for this session. Preserve the original interview export and the sealed project-d-verified run.\
+2\. Run the updated skill under a new run ID linked to project-d-verified. Read fixed-source-manifest.json before fetching all five native sources. Use the fixed case clock and arrival batches 1–4.\
+3\. Verify the new run’s manifest hash, retained source hashes, and all four snapshots and predecessor links. Run the workflow checks and a labeled offline replay. Confirm unchanged replay preserves obligation IDs, event IDs, and money. Explain any differences from project-d-verified.\
+4\. Update the README to identify the run to submit. Describe the fixed manifest as project-authored unless the facilitator has confirmed otherwise.\
+5\. Commit the final changes locally. Give me the commit ID, run ID, report path, verification results, and confirmed Entire checkpoint references. Flag anything still pending and leave the work unpushed.
