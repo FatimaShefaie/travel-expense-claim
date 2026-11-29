@@ -1,0 +1,16 @@
+Continue Project D from interview commit d495c92114d54a0167508a0beab71aa7df13a781. Read the full assignment, the original interview export, and snapshot.schema.json. Verify Entire capture is active for this coding session before editing. Preserve the original interview export.\
+\
+Check the assignment and policy wording for the fixed source manifest. Determine whether it refers to a supplied document or a manifest the project must produce. Cite the wording behind your conclusion. If the requirement remains unclear, continue building and verifying what you can, and report the exact point that needs clarification before submission.\
+\
+Implement skills/travel-expense-claim/SKILL.md, the supporting code and checks, and the README. As you work, record four source-grounded decisions in this captured coding conversation, citing the policy, workbook tab and row, binder page, or interview passage that supports each one:\
+\
+1\. Which work can proceed independently, including trip and permit cancellations and cancellations without a claim.\
+2\. Which approvals and calculations must be rechecked after a correction, including a material change that leaves the total unchanged.\
+3\. What proves payment is complete, what keeps a claim open, what goes in the handoff, and which decisions stay with authorized people.\
+4\. How repair tasks are grouped and how each item keeps its own subject, revision, owner, and evidence. Show that partial evidence updates only the matching item. Treat COST-08 and COST-114-2 as distinct evidence gaps. Track routine approval and payment waits separately from requests for documents.\
+\
+Read all five native sources afresh for the primary run and retain the original content used with hashes. Process arrival batches 1–4 using 2026-11-15 in Europe/Amsterdam. Seal and validate a snapshot with predecessor links after each batch. Produce the required sources.json, batch snapshots, claims.csv, and report.md. Verify an ordinary end-to-end claim and every material branch in the supplied records.\
+\
+Run a labeled offline replay from the retained inputs. Verify that unchanged replay preserves obligation IDs, event IDs, and monetary amounts. If sealed content changes, use a new linked run.\
+\
+Commit the verified deliverables locally. Report the commit ID, run ID, report path, verification results, actual Entire checkpoint references you can confirm, and any open blocker. If the current checkpoint can only be checked on a later turn, say so. Leave the work unpushed for review.

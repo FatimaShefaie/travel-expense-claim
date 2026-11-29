@@ -1,0 +1,74 @@
+{
+  "cli_version": "0.13.4",
+  "checkpoint_id": "01M8MJ6WXPR6H6AKC9YFSH33WY",
+  "strategy": "manual-commit",
+  "branch": "main",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "README.md",
+    "artifacts/runs/project-d-primary/batches/1.json",
+    "artifacts/runs/project-d-primary/batches/2.json",
+    "artifacts/runs/project-d-primary/batches/3.json",
+    "artifacts/runs/project-d-primary/batches/4.json",
+    "artifacts/runs/project-d-primary/claims.csv",
+    "artifacts/runs/project-d-primary/report.md",
+    "artifacts/runs/project-d-primary/retained/initial.pdf",
+    "artifacts/runs/project-d-primary/retained/policy.txt",
+    "artifacts/runs/project-d-primary/retained/receipts.pdf",
+    "artifacts/runs/project-d-primary/retained/registers.xlsx",
+    "artifacts/runs/project-d-primary/retained/updates.pdf",
+    "artifacts/runs/project-d-primary/sources.json",
+    "artifacts/runs/project-d-verified/batches/1.json",
+    "artifacts/runs/project-d-verified/batches/2.json",
+    "artifacts/runs/project-d-verified/batches/3.json",
+    "artifacts/runs/project-d-verified/batches/4.json",
+    "artifacts/runs/project-d-verified/claims.csv",
+    "artifacts/runs/project-d-verified/offline-replay.json",
+    "artifacts/runs/project-d-verified/report.md",
+    "artifacts/runs/project-d-verified/retained/initial.pdf",
+    "artifacts/runs/project-d-verified/retained/policy.txt",
+    "artifacts/runs/project-d-verified/retained/receipts.pdf",
+    "artifacts/runs/project-d-verified/retained/registers.xlsx",
+    "artifacts/runs/project-d-verified/retained/updates.pdf",
+    "artifacts/runs/project-d-verified/sources.json",
+    "skills/travel-expense-claim/SKILL.md",
+    "skills/travel-expense-claim/requirements.txt",
+    "skills/travel-expense-claim/scripts/check_project_d.py",
+    "skills/travel-expense-claim/scripts/events.py",
+    "skills/travel-expense-claim/scripts/inputs.py",
+    "skills/travel-expense-claim/scripts/review.py",
+    "skills/travel-expense-claim/scripts/run.py",
+    "skills/travel-expense-claim/scripts/workflow.py",
+    "skills/travel-expense-claim/source-observations.example.json"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 135946,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 6959616,
+    "output_tokens": 32005,
+    "api_call_count": 60
+  },
+  "redaction": {
+    "replacements": 3516,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 4698,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
