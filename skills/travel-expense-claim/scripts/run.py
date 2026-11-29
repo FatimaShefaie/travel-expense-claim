@@ -31,6 +31,15 @@ def load_manifest(root):
     manifest = json.loads((root / "sources.json").read_text())
     if len(manifest["files"]) != len(SOURCE_FIELDS) or {r["source_id"] for r in manifest["files"]} != SOURCE_FIELDS.keys():
         raise ValueError("Expected each native source exactly once")
+    fixed = manifest.get("fixed_source_manifest")
+    if fixed:
+        path = root / fixed["path"]
+        if not path.resolve().is_relative_to(root.resolve()) or digest(path) != fixed["sha256"]:
+            raise ValueError("Retained fixed source manifest changed")
+        config = json.loads(path.read_text())
+        if (any(manifest[key] != config[key] for key in ("case_clock", "batches", "policy_version", "source_version"))
+            or {r["source_id"]: r["url"] for r in manifest["files"]} != config["sources"]):
+            raise ValueError("Run source record disagrees with fixed source manifest")
     for source in manifest["files"]:
         if source["status"] != "read":
             raise ValueError(f"{source['source_id']} unavailable: {source['error']}")
@@ -40,12 +49,14 @@ def load_manifest(root):
     return manifest
 
 
-def retain(root, folder, config, supersedes=None):
+def retain(root, folder, config, observations, fixed_manifest, supersedes=None):
     files = []
     (root / "retained").mkdir()
+    fixed_copy = root / "retained" / "fixed-source-manifest.json"
+    copyfile(fixed_manifest, fixed_copy)
     for key, (name, locator) in SOURCE_FIELDS.items():
-        observed = config["observations"][key]
-        item = dict(source_id=key, url=observed["url"], locator=locator, observed_at=observed["observed_at"],
+        observed = observations[key]
+        item = dict(source_id=key, url=config["sources"][key], locator=locator, observed_at=observed["observed_at"],
                     status="unavailable", error=observed.get("error"), path=None, sha256=None, version=None)
         path = folder / name
         if path.is_file() and path.stat().st_size and not item["error"]:
@@ -59,7 +70,7 @@ def retain(root, folder, config, supersedes=None):
     dump(root / "sources.json", dict(run_id=root.name, source_version=config["source_version"],
           policy_version=config["policy_version"], case_clock=config["case_clock"],
           batches=config["batches"], files=files, acquisition="fresh native browser reads and exports",
-          supersedes=supersedes))
+          supersedes=supersedes, fixed_source_manifest=binding(root, fixed_copy)))
 
 
 def binding(root, path):
@@ -117,9 +128,12 @@ def render_report(path, manifest, snapshots):
         sections.append(f"- **{item['record_id']}** — {item['reason']}. {item['owner']} owns the next step. "
                         f"{item['resolution_needed']}.")
     sections.extend(["", "## Authority and source follow-up", "",
-                     "The retained policy requires a fixed source manifest before each run. "
-                     "The project input configuration fixes the five locations, clock and arrival batches. "
-                     "The facilitator still needs to confirm whether there is a separate trainer-issued manifest.",
+                     ("The [fixed source manifest](retained/fixed-source-manifest.json) specifies approved source locations, "
+                      "the case clock and arrival boundaries. [sources.json](sources.json) records what this run read and retained."
+                      if manifest.get("fixed_source_manifest") else
+                      "The retained policy requires a fixed source manifest before each run. "
+                      "The project input configuration fixes the five locations, clock and arrival batches. "
+                      "The facilitator still needs to confirm whether there is a separate trainer-issued manifest."),
                      "All replies and payments in this run are synthetic source facts. "
                      "Travel Administration, reviewers, supervisors and Finance retain their assigned authority.", ""])
     path.write_text("\n".join(sections), encoding="utf-8")
@@ -211,6 +225,7 @@ def main():
     fresh = commands.add_parser("run")
     fresh.add_argument("--run-id", required=True)
     fresh.add_argument("--folder", type=Path, required=True)
+    fresh.add_argument("--fixed-manifest", type=Path, default=Path(__file__).resolve().parents[1] / "fixed-source-manifest.json")
     fresh.add_argument("--observations", type=Path, required=True)
     fresh.add_argument("--supersedes", help="ID of prior sealed run retained alongside this run")
     for mode in ("verify", "replay"):
@@ -233,9 +248,12 @@ def main():
             supersedes = dict(run_id=args.supersedes, path=f"../{args.supersedes}/sources.json",
                               sha256=digest(prior / "sources.json"),
                               reason="Separate projection after verification review")
+        config = json.loads(args.fixed_manifest.read_text())
+        observations = json.loads(args.observations.read_text())
+        if set(config["sources"]) != SOURCE_FIELDS.keys() or set(observations) != SOURCE_FIELDS.keys():
+            parser.error("The fixed manifest and observations must cover the five source IDs")
         root.mkdir(parents=True)
-        config = json.loads(args.observations.read_text())
-        retain(root, args.folder, config, supersedes)
+        retain(root, args.folder, config, observations, args.fixed_manifest, supersedes)
         try:
             project(root, root)
             verify(root)

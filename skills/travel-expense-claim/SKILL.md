@@ -5,7 +5,7 @@ description: Review Alderbridge Consulting travel expense claims, trip permissio
 
 # Travel expense claims
 
-Read the repository [README](../../README.md) for exact commands, the source locations, and retry behavior. Use the fixed case clock and source versions stated by the native records. The sample observations configuration lists the five expected locations. Record actual UTC observations for each fresh acquisition.
+Read the repository [README](../../README.md) for exact commands, the source locations, and retry behavior. Read [fixed-source-manifest.json](fixed-source-manifest.json) before each fresh run for the approved locations, case clock, and arrival batches. Record actual UTC observations during acquisition. The runner then writes `sources.json` with what it used, including observed versions and retained-content hashes.
 
 1. Open all five native locations and export the full workbook and three PDFs. Retain the entire Notion policy text as displayed and record source errors or partial access. Use a fresh run ID. Use retained inputs only for labeled offline replay.
 2. Run the script through all authorized arrival batches. Check the schema, predecessor hashes, source bindings, claim line evidence, and Finance and cancellation identities. Read the final report before handing off.

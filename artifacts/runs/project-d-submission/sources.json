@@ -1,0 +1,83 @@
+{
+  "run_id": "project-d-submission",
+  "source_version": "SRC-D-3",
+  "policy_version": "POL-2026.2",
+  "case_clock": {
+    "date": "2026-11-15",
+    "zone": "Europe/Amsterdam"
+  },
+  "batches": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "files": [
+    {
+      "source_id": "policy",
+      "url": "https://private-pecorino-70e.notion.site/Project-D-Alderbridge-travel-reimbursement-policy-POL-2026-1-3d80b700541e81ed93ebd386abc1dcb0",
+      "locator": "Notion page, all policy paragraphs",
+      "observed_at": "2026-11-29T21:20:25.562Z",
+      "status": "read",
+      "error": null,
+      "path": "retained/policy.txt",
+      "sha256": "cc300d9fba5b542024b59a13c339d2350a59d827e6f7e1a8da88fdfc40dbe2f6",
+      "version": "POL-2026.2"
+    },
+    {
+      "source_id": "registers",
+      "url": "https://docs.google.com/spreadsheets/d/1338nvKD6rgAdLgGRhYCMMlQyDNLK0sE8pvFWrZAaaxg/edit",
+      "locator": "All workbook tabs",
+      "observed_at": "2026-11-29T21:20:25.033Z",
+      "status": "read",
+      "error": null,
+      "path": "retained/registers.xlsx",
+      "sha256": "8b6a7a9fc2b04bd9f10334a2c92f200c33b5298d48f031200fa9e8ee0eff0c74",
+      "version": "SRC-D-3"
+    },
+    {
+      "source_id": "initial",
+      "url": "https://drive.google.com/file/d/13sRj6s_kMeP1hsYGstWWmfkb6SCN1YOS/view",
+      "locator": "All PDF pages",
+      "observed_at": "2026-11-29T21:20:23.941Z",
+      "status": "read",
+      "error": null,
+      "path": "retained/initial.pdf",
+      "sha256": "b42a28754b1877363e1a25ed4fa1f3865915f44ec9995f7ed15fc9b6eefb08b7",
+      "version": "SRC-D-3"
+    },
+    {
+      "source_id": "updates",
+      "url": "https://drive.google.com/file/d/16829RwrGrMCK9oq5TnWuytFewGk_8xQP/view",
+      "locator": "All PDF pages",
+      "observed_at": "2026-11-29T21:20:24.224Z",
+      "status": "read",
+      "error": null,
+      "path": "retained/updates.pdf",
+      "sha256": "03c15787d18e2928457cd0164b573dc03a3baade0ed26a391ba79c73a568da3b",
+      "version": "SRC-D-3"
+    },
+    {
+      "source_id": "receipts",
+      "url": "https://drive.google.com/file/d/1Ynn1VLH-faRIy91xy95rOWwCBhy5mjjM/view",
+      "locator": "All PDF pages",
+      "observed_at": "2026-11-29T21:20:24.500Z",
+      "status": "read",
+      "error": null,
+      "path": "retained/receipts.pdf",
+      "sha256": "4c3dc47f187ccc5cdd0112e18afaadd3b6363bbb4d96793205ef8f3d4c06fcc8",
+      "version": "SRC-D-3"
+    }
+  ],
+  "acquisition": "fresh native browser reads and exports",
+  "supersedes": {
+    "run_id": "project-d-verified",
+    "path": "../project-d-verified/sources.json",
+    "sha256": "2463f6602eccea22d437ac3803bda9c8b552b8c5ad092f31b4dcaaa95cd16669",
+    "reason": "Separate projection after verification review"
+  },
+  "fixed_source_manifest": {
+    "path": "retained/fixed-source-manifest.json",
+    "sha256": "f813df5bc9370d0df2a3034113c533a32e0e7b094f371b1164bb76168e16efaa"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "kind": "offline-replay",
+  "source_run": "project-d-submission",
+  "fresh_access": false,
+  "outputs": {
+    "batches/1.json": {
+      "primary_sha256": "8126bcbad81bd05624992fbe73bdb016c5d10bf2cf9afcb07c596db7a2d7e6b0",
+      "offline_sha256": "8126bcbad81bd05624992fbe73bdb016c5d10bf2cf9afcb07c596db7a2d7e6b0",
+      "identical": true
+    },
+    "batches/2.json": {
+      "primary_sha256": "d2996d6f04ec0cfc8da787785dfbadfbfc50f66d4a552a8de96e46c33f12c464",
+      "offline_sha256": "d2996d6f04ec0cfc8da787785dfbadfbfc50f66d4a552a8de96e46c33f12c464",
+      "identical": true
+    },
+    "batches/3.json": {
+      "primary_sha256": "b3463a3c483a69025a541198cfb49d237cc0ba87f5c28b775cd7edbe78116ded",
+      "offline_sha256": "b3463a3c483a69025a541198cfb49d237cc0ba87f5c28b775cd7edbe78116ded",
+      "identical": true
+    },
+    "batches/4.json": {
+      "primary_sha256": "8b1e76da8addefb92c8c091bfe75f3c00077f7d8725b33c0ca08adda812f4b97",
+      "offline_sha256": "8b1e76da8addefb92c8c091bfe75f3c00077f7d8725b33c0ca08adda812f4b97",
+      "identical": true
+    },
+    "claims.csv": {
+      "primary_sha256": "24d6ef46fac2f3b520897acec583d8c455e47256dfdab2c05a8d6dc0f17896bf",
+      "offline_sha256": "24d6ef46fac2f3b520897acec583d8c455e47256dfdab2c05a8d6dc0f17896bf",
+      "identical": true
+    },
+    "report.md": {
+      "primary_sha256": "1ddcf8ee96c63c8a91b2a2d855e2480434b1499cb9c5fd7e4e27cd5363464c1c",
+      "offline_sha256": "1ddcf8ee96c63c8a91b2a2d855e2480434b1499cb9c5fd7e4e27cd5363464c1c",
+      "identical": true
+    }
+  }
+}
