@@ -1,0 +1,15 @@
+Test Entire session capture locally. Run `pwd` and `git rev-parse --show-toplevel`. Both should end in `/Challenge-D/travel-expense-claim`. Run `entire status --detailed` and identify this chat’s session if possible. If the folder is correct and Entire is enabled, create `.entire/capture-test.md` containing one line: `Challenge D Entire capture test`. End the turn after creating the file. Keep the work local and leave commit `5e23bec` intact.
+
+---
+
+Entire recorded one turn for this session, but `entire checkpoint list --pending` was empty. Check whether `.entire/capture-test.md` is excluded from capture because it’s under `.entire/`. If pending work is still empty, move only the test file to `capture-test.md` at the repository root and end the turn so we can check pending capture again. Leave `5e23bec` intact. Keep everything local and stop before implementation.
+
+---
+
+Entire now shows `capture-test.md` as **pending** for the correct Codex session, `01a22536-9d0b-7e23-aa84-b4322d56f5e1`. That confirms Entire recorded the file change. The commit-to-checkpoint link is the last check.
+
+
+
+Paste this into the **same fresh chat**:
+
+> Commit only `capture-test.md` with the message `Verify Entire session capture`. Then run `entire checkpoint explain --commit HEAD --short` and `entire checkpoint list --session 01a22536-9d0b-7e23-aa84-b4322d56f5e1`. Report the new commit SHA and checkpoint ID if both checks identify the same checkpoint. Keep both commits unpushed, preserve `5e23bec`, and stop before implementation.
