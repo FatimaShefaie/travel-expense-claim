@@ -1,0 +1,35 @@
+Ok let's go to the next step
+
+---
+
+> Hi, I’m Fatima. Thank you for taking the time to meet with me. I’m working on a project to help your team review travel expense claims and keep track of changes. I’d like to learn how your team handles these claims today so I can build something that fits the way you work. I’ll take a few notes as we talk.   &#x20;
+>
+> |   |
+> | - |
+>
+> | Topic                                                       | What to make sure you learn                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+> | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+> | **1. Normal workflow, sources, and calculations**           | How a claim moves from submission to closure, who handles each step, what evidence is required, and how the reimbursement is calculated. Get the actual source links and learn which record the team trusts when records disagree.                                                                                                                                                                                                                                                                 |
+> | **2. Approvals, payment, and closure**                      | Who can approve, grant exceptions, and authorize payment.how the team checks that the amount actually paid matches the approved amount, what happens if they differ, and what makes a claim ready to close.                                                                                                                                                                                                                                                                                        |
+> | **3. Trip and permit cancellations**                        | Cwhat happens when a trip is canceled but the permit is still active, and when the permit is canceled but the trip is still active. which records and expenses the team reviews in each case.                                                                                                                                                                                                                                                                                                      |
+> | **4. Missing evidence, returned work, and partial updates** | how follow-up tasks are grouped by claim or responsible person and how the team tracks each item’s owner and the specific document or version it concerns. If one of two missing documents arrives, which item gets updated and which stays open. how the team distinguishes a request for an employee’s document from routine waiting for approval or payment.                                                                                                                                    |
+> | **5. Corrections, rechecks, and acceptance**                | what happens when new information arrives after review, approval, payment, or closure. which decisions or amounts must be checked again, what can carry forward from the earlier review, who accepts the updated result, and how unresolved work is handed off.     6.last question **a claim returned for two missing items where only one arrives**. how do you identify the exact item that was satisfied, which source proves it, who still owns the open item, and what the team can do next. |
+
+---
+
+interview conducted
+
+---
+
+downloaded
+
+---
+
+Prepare Challenge D for implementation.\
+\
+1\. Commit the original Work Sim Markdown export under interviews/ without editing it. Stage only that file and verify that the committed copy matches the local export byte for byte. Report the commit ID.\
+2\. Read the full Project D Notion assignment and identify the required runs and submission deliverables.\
+3\. Use the five links in the interview export to open the policy, Travel registers workbook, and three binders. Map the required records to their exact tabs or sections. Include receipts, settled merchant transactions, daily exchange rates, approval and exception decisions, trip and permit cancellations, confirmed payments, corrections, and closure.\
+4\. Report any inaccessible source or required record you cannot locate. Include the source name and what is missing.\
+\
+Stop after source verification. Leave the commit unpushed and wait before implementing the skill.
