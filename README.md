@@ -1,27 +1,54 @@
 # Travel expense claim
 
-Build a reusable Agent Skill for Alderbridge Consulting's travel reimbursement workflow.
+This Agent Skill reviews Alderbridge Consulting's fictional travel claims and travel permissions. It computes EUR cents, validates scenario decisions and Finance events, and produces a local handoff. The employees, supervisors, reviewers and Finance officers named by the sources retain business authority.
 
-## Start
+## Project D entry points
 
-1. Read the [full Project D task](https://private-pecorino-70e.notion.site/Travel-expense-claim-Task-and-submission-3da0b700541e81249039eff895f77c98) for the scope, workflow and deliverables.
-2. Use **Use this template → Create a new repository** on [GitRollTraining/travel-expense-claim](https://github.com/GitRollTraining/travel-expense-claim), then clone your own repository and work there.
+- [Full Project D assignment](https://private-pecorino-70e.notion.site/Travel-expense-claim-Task-and-submission-3da0b700541e81249039eff895f77c98)
+- [Starter repository](https://github.com/GitRollTraining/travel-expense-claim)
+- [Project D in Work Sim](https://work-sim.catalyte.ai/s/project-d-travel-expense-claim)
+- [Setting Up entire.io for a Project](https://classroom.google.com/c/ODcyMjA4NTkwNDk2/m/ODc0NzI2NzQzMzQ2/details)
 
-## Supplied files
+**Interview rule.** Conduct the stakeholder interview yourself, using your own questions. Do not connect a coding agent or other AI to run, script, or automate the interview. Keep one complete original Work Sim Markdown export per session in `interviews/`, unchanged. The facilitator assesses the interview and coding-session capture separately.
 
-```text
-README.md
-snapshot.schema.json
+## Setup and source acquisition
+
+Use Python 3.11 or newer. From the repository root:
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r skills/travel-expense-claim/requirements.txt
 ```
 
-The [snapshot schema](snapshot.schema.json) defines the required retained batch-state format. Create the Skill, outputs and checks required by the task, and replace this README with your actual setup, run, replay and handoff instructions while preserving the entry links and Interview rule.
+For every fresh run, read each native URL in the [source observations example](skills/travel-expense-claim/source-observations.example.json). Download the workbook as XLSX, the three binders as PDFs, and retain the text of the entire Notion policy in reading order. Check the visible source version and completeness against each export. Use a fresh input directory with `policy.txt`, `registers.xlsx`, `initial.pdf`, `updates.pdf`, and `receipts.pdf`. Copy the observations example into that directory as `observations.json`. Fill in the actual UTC observation times and versions and record an `error` for a missing or incomplete source. Never use stale downloads under a fresh label.
 
-## Before you work
+POL-2026.2 says “Read the fixed source manifest before each run.” The assignment explicitly requires the project to produce the run’s `sources.json` with retained-source hashes and observed metadata. The pre-run observations configuration fixes the five locations and arrival boundaries provisionally. Ask the facilitator whether a separate trainer-issued input manifest exists, and if so ask for its URL and any different scope or batch boundaries.
 
-No implementation or runtime is supplied; choose and document the dependencies your Skill needs. Follow the shared [Setting Up entire.io for a Project](https://classroom.google.com/c/ODcyMjA4NTkwNDk2/m/ODc0NzI2NzQzMzQ2/details) lesson and verify actual session capture before assessed work.
+## Run and verify
 
-Use [Project D in Work Sim](https://work-sim.catalyte.ai/s/project-d-travel-expense-claim) for your stakeholder interview and obtain relevant business source links and context there. Read native business sources during each new run and retain the content actually used as the task requires.
+```sh
+python skills/travel-expense-claim/scripts/run.py run --run-id review-001 \
+  --folder /path/to/fresh-inputs --observations /path/to/fresh-inputs/observations.json
+python skills/travel-expense-claim/scripts/run.py verify artifacts/runs/review-001
+python skills/travel-expense-claim/scripts/run.py replay artifacts/runs/review-001
+```
 
-**Interview rule.** You conduct the stakeholder interview yourself, and the questions are yours. Do not connect a coding agent or any other AI to the interview to run, script, or automate it. The interview transcript is assessed together with the code; a project whose interview was run by an agent is not scored.
+The run consumes the configured arrival batches in order. For the supplied exercise use batches 1–4 and 2026-11-15 in Europe/Amsterdam. A successful run may have open issues. A missing or incompatible source package records an unavailable source or failure and stops the projection. Case-level gaps hold affected work while other work continues. Sealed snapshots, sources and replay records are immutable. If a new projection changes a sealed result, use a new run ID and `--supersedes <prior-run-id>` to preserve the prior manifest link.
 
-- Export your interview as the original Work Sim Markdown, save one final complete file per session under `interviews/`, and commit and push it with your code. Do not rewrite the export. If the export is unavailable, contact the facilitator.
+For an authorized later delivery, acquire the updated official source package and keep its earlier history. Verify its versions, identities and arrival boundaries. Add the new batch to the observations configuration, run under a new linked ID, then review the affected obligations, repairs, and decisions against the prior sealed run. If a required historic source or event is missing, contact Travel Administration or the facilitator rather than backfilling it from memory.
+
+For the supplied data, run the fixture checks against the final primary run:
+
+```sh
+python skills/travel-expense-claim/scripts/check_project_d.py artifacts/runs/project-d-verified
+python skills/travel-expense-claim/scripts/run.py replay artifacts/runs/project-d-verified
+```
+
+The checks cover the supplied outcomes and isolated invalid deliveries and partial evidence updates. See the [verified handoff](artifacts/runs/project-d-verified/report.md) for current owners and [offline replay evidence](artifacts/runs/project-d-verified/offline-replay.json) for output hashes. An offline replay reads the retained native exports and compares each regenerated output byte for byte. It performs no fresh acquisition.
+
+## Handoff
+
+Start with the latest run's `report.md`, then use `claims.csv` for one row per claim and the batch JSON for exact evidence, decisions and obligations. Open repairs are grouped by claim and revision. An employee document and a routine approval or payment wait have different evidence and ownership. A permit-only cancellation leaves the trip active. A confirmed trip cancellation can appear in the handoff even when there is no claim.
+
+Take unresolved claims to the owner listed in the report. Provide the exact claim or cancellation reference, revision, cost, missing fact and source locator. Finance must supply confirmation for payment, refund, cancellation of an accepted request, or other outstanding financial resolution. Any future submission also needs the exact commit, run ID, report path and real Entire checkpoint references.
